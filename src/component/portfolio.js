@@ -6,7 +6,6 @@ const DATA = {
   title: "Frontend Developer",
   tagline: "2+ years building pixel-perfect React interfaces & full-stack solutions",
   email: "1998akashbarman@gmail.com",
-  phone: "+91 6261081914",
   location: "Jabalpur, Madhya Pradesh, India",
   about:
     "Frontend Developer with 2+ years of experience specializing in React.js, JavaScript, and TypeScript. Expert in translating Figma designs into scalable, pixel-perfect e-commerce interfaces while actively expanding into backend development to deliver full-stack solutions. Proven track record of optimizing web performance and collaborating with cross-functional teams.",
@@ -219,7 +218,6 @@ function AboutSection() {
             <p className="about-body">{DATA.about}</p>
             <div className="contact-row">
               <span className="contact-chip">📧 {DATA.email}</span>
-              <span className="contact-chip">📞 {DATA.phone}</span>
               <span className="contact-chip">📍 {DATA.location}</span>
             </div>
           </div>
@@ -373,7 +371,6 @@ function ContactSection() {
         <div className="contact-grid">
           {[
             { icon: "✉", label: "Email", value: DATA.email, href: `mailto:${DATA.email}` },
-            { icon: "☎", label: "Phone", value: DATA.phone, href: `tel:${DATA.phone}` },
             { icon: "⌂", label: "Location", value: DATA.location, href: null },
           ].map((c) => (
             <a key={c.label} className="contact-card" href={c.href || "#"}>
