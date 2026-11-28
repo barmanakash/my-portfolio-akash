@@ -56,24 +56,12 @@ const DATA = {
     { name: "Service Internal", desc: "Internal service management tool" },
   ],
   skillGroups: [
-    {
-      label: "Languages",
-      items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
-    },
-    {
-      label: "Frontend",
-      items: ["React.js", "Next.js", "Redux Toolkit", "Material UI", "Tailwind CSS"],
-    },
-    {
-      label: "Backend & DB",
-      items: ["Node.js", "Express.js", "MongoDB", "Firebase", "Supabase"],
-    },
-    {
-      label: "Tools & Platforms",
-      items: ["WebSockets (Socket.io)", "RESTful APIs", "Git / GitLab", "Webpack", "Vite"],
-    },
+    { label: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
+    { label: "Frontend", items: ["React.js", "Next.js", "Redux Toolkit", "Material UI", "Tailwind CSS"] },
+    { label: "Backend & DB", items: ["Node.js", "Express.js", "MongoDB", "Firebase", "Supabase"] },
+    { label: "Tools & Platforms", items: ["WebSockets (Socket.io)", "RESTful APIs", "Git / GitLab", "Webpack", "Vite"] },
   ],
-  // flat list for hero strip
+  // flat list for hero note
   skills: [
     "React.js", "TypeScript", "Next.js", "Node.js", "Redux Toolkit",
     "Material UI", "Tailwind CSS", "MongoDB", "Git / GitLab", "Vite",
@@ -88,223 +76,12 @@ const DATA = {
   ],
 };
 
-// ─── HOOKS ───────────────────────────────────────────────────────────────────
-function useParallax(speed = 0.4) {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onScroll = () => {
-      const rect = el.getBoundingClientRect();
-      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * speed;
-      el.style.transform = `translateY(${offset}px)`;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [speed]);
-  return ref;
-}
-
-function useReveal() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) el.classList.add("revealed"); },
-      { threshold: 0.15 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-  return ref;
-}
-
-// ─── COMPONENTS ──────────────────────────────────────────────────────────────
-
-function HeroSection() {
-  const bgRef = useParallax(0.35);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const onMove = (e) => {
-      setMouse({
-        x: (e.clientX / window.innerWidth - 0.5) * 22,
-        y: (e.clientY / window.innerHeight - 0.5) * 14,
-      });
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
-  return (
-    <section className="hero">
-      {/* Parallax grid background */}
-      <div className="hero-bg-grid" ref={bgRef} />
-
-      {/* Floating orbs */}
-      <div className="orb orb-1" style={{ transform: `translate(${mouse.x * 1.2}px, ${mouse.y * 0.8}px)` }} />
-      <div className="orb orb-2" style={{ transform: `translate(${-mouse.x * 0.9}px, ${mouse.y * 1.3}px)` }} />
-      <div className="orb orb-3" style={{ transform: `translate(${mouse.x * 0.6}px, ${-mouse.y * 1.1}px)` }} />
-
-      {/* Geometric accent lines */}
-      <svg className="hero-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-        <line x1="0" y1="700" x2="600" y2="0" stroke="rgba(99,220,185,0.07)" strokeWidth="1" />
-        <line x1="200" y1="700" x2="900" y2="0" stroke="rgba(99,220,185,0.05)" strokeWidth="1" />
-        <line x1="1200" y1="700" x2="400" y2="0" stroke="rgba(99,220,185,0.05)" strokeWidth="1" />
-        <circle cx="900" cy="120" r="180" fill="none" stroke="rgba(99,220,185,0.04)" strokeWidth="1" />
-        <circle cx="900" cy="120" r="100" fill="none" stroke="rgba(99,220,185,0.06)" strokeWidth="1" />
-      </svg>
-
-      {/* 3D card */}
-      <div
-        className="hero-card"
-        style={{
-          transform: `perspective(1000px) rotateX(${-mouse.y * 0.25}deg) rotateY(${mouse.x * 0.3}deg) translateZ(0)`,
-          transition: "transform 0.1s ease-out",
-        }}
-      >
-        <div className="hero-card-inner">
-          <div className="hero-badge">Frontend Engineer</div>
-          <h1 className="hero-name">
-            <span className="hero-name-first">Akash</span>
-            <span className="hero-name-last">Barman</span>
-          </h1>
-          <p className="hero-tagline">{DATA.tagline}</p>
-
-          <div className="hero-skills-strip">
-            {DATA.skills.slice(0, 5).map((s) => (
-              <span key={s} className="skill-pill">{s}</span>
-            ))}
-          </div>
-
-          <div className="hero-cta">
-            <button
-              className="btn-primary"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            >Get in Touch</button>
-            <button
-              className="btn-ghost"
-              onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-            >View Work</button>
-          </div>
-        </div>
-
-        {/* Avatar placeholder */}
-        <div className="hero-avatar">
-          <div className="avatar-ring" />
-          <div className="avatar-ring avatar-ring-2" />
-          <div className="avatar-initials">AB</div>
-        </div>
-      </div>
-
-      <div className="hero-scroll-hint">
-        <span>scroll</span>
-        <div className="scroll-line" />
-      </div>
-    </section>
-  );
-}
-
-function AboutSection() {
-  const ref = useReveal();
-  return (
-    <section className="section about-section" id="about">
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">01 — About</div>
-        <div className="about-grid">
-          <div className="about-text-col">
-            <h2 className="section-heading">The person<br /><em>behind the code</em></h2>
-            <p className="about-body">{DATA.about}</p>
-            <div className="contact-row">
-              <span className="contact-chip">📧 {DATA.email}</span>
-              <span className="contact-chip">📍 {DATA.location}</span>
-            </div>
-          </div>
-          <div className="about-stat-col">
-            <div className="stat-card"><div className="stat-num">2+</div><div className="stat-lbl">Years Experience</div></div>
-            <div className="stat-card"><div className="stat-num">5</div><div className="stat-lbl">Products Shipped</div></div>
-            <div className="stat-card"><div className="stat-num">10+</div><div className="stat-lbl">Skills Mastered</div></div>
-            <div className="stat-card"><div className="stat-num">3</div><div className="stat-lbl">Companies</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ExperienceSection() {
-  const ref = useReveal();
-  const [open, setOpen] = useState(0);
-  return (
-    <section className="section exp-section" id="experience">
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">02 — Experience</div>
-        <h2 className="section-heading">Where I've<br /><em>built things</em></h2>
-        <div className="timeline">
-          {DATA.experience.map((exp, i) => (
-            <div className="timeline-item" key={i}>
-              <div className="timeline-dot" />
-              <div className="timeline-body">
-                <div className="exp-header" onClick={() => setOpen(open === i ? -1 : i)} style={{cursor:"pointer"}}>
-                  <div>
-                    <div className="exp-period">{exp.period}</div>
-                    <div className="exp-company">{exp.company}</div>
-                    <div className="exp-role">{exp.role} · {exp.location}</div>
-                  </div>
-                  <span className="exp-toggle">{open === i ? "−" : "+"}</span>
-                </div>
-                {open === i && (
-                  <ul className="exp-bullets">
-                    {exp.bullets.map((b, j) => (
-                      <li key={j}>{b}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SkillsSection() {
-  const ref = useReveal();
-  const bgRef = useParallax(0.2);
-  return (
-    <section className="section skills-section" id="skills">
-      <div className="skills-parallax-bg" ref={bgRef} />
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">03 — Skills</div>
-        <h2 className="section-heading">My tech<br /><em>arsenal</em></h2>
-        <div className="skill-groups">
-          {DATA.skillGroups.map((group, gi) => (
-            <div className="skill-group" key={gi}>
-              <div className="skill-group-label">{group.label}</div>
-              <div className="skill-group-chips">
-                {group.items.map((skill, i) => (
-                  <div
-                    key={skill}
-                    className="skill-card"
-                    style={{ animationDelay: `${(gi * 5 + i) * 0.06}s` }}
-                  >
-                    <div className="skill-card-inner">
-                      <div className="skill-icon">{SKILL_ICONS[skill] || "⚡"}</div>
-                      <div className="skill-name">{skill}</div>
-                    </div>
-                    <div className="skill-glow" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+const STATS = [
+  { value: "2+", label: "Years Experience" },
+  { value: "5", label: "Products Shipped" },
+  { value: "10+", label: "Skills Mastered" },
+  { value: "3", label: "Companies" },
+];
 
 const SKILL_ICONS = {
   "JavaScript (ES6+)": "𝗝𝗦", "TypeScript": "𝗧𝗦", "HTML5": "🌐", "CSS3": "🎨",
@@ -313,83 +90,178 @@ const SKILL_ICONS = {
   "WebSockets (Socket.io)": "🔌", "RESTful APIs": "🔗", "Git / GitLab": "🔀", "Webpack": "📦", "Vite": "⚡",
 };
 
-function ProjectsSection() {
-  const ref = useReveal();
-  return (
-    <section className="section projects-section" id="projects">
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">04 — Projects</div>
-        <h2 className="section-heading">Things I've<br /><em>shipped</em></h2>
-        <div className="projects-grid">
-          {DATA.projects.map((proj, i) => (
-            <div className="proj-card" key={i} style={{ "--i": i }}>
-              <div className="proj-number">0{i + 1}</div>
-              <div className="proj-name">{proj.name}</div>
-              <div className="proj-desc">{proj.desc}</div>
-              <div className="proj-arrow">→</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+// words that get the yellow "highlighter pen" treatment, like important lines in study notes
+const HIGHLIGHTS = ["React.js", "JavaScript", "TypeScript", "pixel-perfect", "full-stack", "web performance"];
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function Highlighted({ text, words }) {
+  const re = new RegExp(`(${words.map(esc).join("|")})`, "gi");
+  return text.split(re).map((part, i) =>
+    i % 2 === 1 ? <mark className="hl" key={i}>{part}</mark> : <React.Fragment key={i}>{part}</React.Fragment>
   );
 }
 
-function EducationSection() {
-  const ref = useReveal();
+// ─── NOTE BUILDING BLOCKS ────────────────────────────────────────────────────
+
+// Title that "writes itself" once, then gets a red-pen squiggle underneath
+function Write({ text, as: Tag = "h2", className = "" }) {
   return (
-    <section className="section edu-section" id="education">
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">05 — Education</div>
-        <h2 className="section-heading">Academic<br /><em>foundation</em></h2>
-        <div className="edu-list">
-          {DATA.education.map((e, i) => (
-            <div className="edu-item" key={i}>
-              <div className="edu-year">{e.year}</div>
-              <div className="edu-detail">
-                <div className="edu-degree">{e.degree}</div>
-                {e.institution && <div className="edu-inst">{e.institution}</div>}
-                {e.note && <div className="edu-note">{e.note}</div>}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Tag className={`note-title ${className}`}>
+      <span className="write" style={{ "--n": text.length }}>{text}</span>
+      <span className="squig" />
+    </Tag>
   );
 }
 
-function ContactSection() {
-  const ref = useReveal();
-  const bgRef = useParallax(0.25);
+// One sticky note: pinned at the top, swings down once when it scrolls into view
+function Note({ color = "yellow", rot = 0, width = 460, tape = false, badge, children }) {
+  const ref = useRef(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          setShown(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -25% 0px", threshold: 0.05 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
-    <section className="section contact-section" id="contact">
-      <div className="contact-parallax-bg" ref={bgRef} />
-      <div className="reveal-wrap" ref={ref}>
-        <div className="section-label">06 — Contact</div>
-        <h2 className="section-heading">Let's build<br /><em>something</em></h2>
-        <div className="contact-grid">
-          {[
-            { icon: "✉", label: "Email", value: DATA.email, href: `mailto:${DATA.email}` },
-            { icon: "⌂", label: "Location", value: DATA.location, href: null },
-          ].map((c) => (
-            <a key={c.label} className="contact-card" href={c.href || "#"}>
-              <div className="contact-card-icon">{c.icon}</div>
-              <div className="contact-card-label">{c.label}</div>
-              <div className="contact-card-value">{c.value}</div>
-            </a>
-          ))}
-        </div>
-        <p className="footer-note">Designed & built by Akash Barman · {new Date().getFullYear()}</p>
+    <div
+      className={`note note-${color} ${shown ? "in" : ""}`}
+      ref={ref}
+      style={{ "--rot": `${rot}deg`, "--w": `${width}px` }}
+    >
+      <span className="pin" />
+      {tape && <span className="tape" />}
+      <div className="paper">
+        {badge && <div className="badge">{badge}</div>}
+        {children}
       </div>
-    </section>
+    </div>
   );
 }
+
+function Row({ align = "left", id, hero = false, children }) {
+  return (
+    <div className={`stack-item note-row align-${align} ${hero ? "row-hero" : ""}`} id={id}>
+      {children}
+    </div>
+  );
+}
+
+function Pair({ id, children }) {
+  return <div className="stack-item note-pair" id={id}>{children}</div>;
+}
+
+// The pinboard: measures every pin and draws one red thread through all of them while you scroll
+function Board({ children }) {
+  const boardRef = useRef(null);
+  const threadRef = useRef(null);
+  const tipRef = useRef(null);
+  const [geo, setGeo] = useState({ d: "", w: 0, h: 0 });
+
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const measure = () => {
+      const br = board.getBoundingClientRect();
+      const pts = Array.from(board.querySelectorAll(".pin")).map((p) => {
+        const r = p.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - br.left, y: r.top + r.height / 2 - br.top };
+      });
+      let d = "";
+      pts.forEach((p, i) => {
+        if (i === 0) {
+          d = `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+          return;
+        }
+        const q = pts[i - 1];
+        const dy = p.y - q.y;
+        d += ` C ${q.x.toFixed(1)} ${(q.y + dy * 0.5).toFixed(1)}, ${p.x.toFixed(1)} ${(p.y - dy * 0.5).toFixed(1)}, ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      });
+      setGeo((g) => (g.d === d && g.w === br.width && g.h === br.height ? g : { d, w: br.width, h: br.height }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(board);
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
+  }, []);
+
+  useEffect(() => {
+    const board = boardRef.current;
+    const path = threadRef.current;
+    const tip = tipRef.current;
+    if (!board || !path || !tip || !geo.d) return;
+    const L = path.getTotalLength();
+    path.style.strokeDasharray = `${L}`;
+
+    const update = () => {
+      const top = board.getBoundingClientRect().top;
+      const targetY = window.innerHeight * 0.7 - top;
+      let lo = 0;
+      let hi = L;
+      for (let i = 0; i < 22; i++) {
+        const mid = (lo + hi) / 2;
+        if (path.getPointAtLength(mid).y < targetY) lo = mid;
+        else hi = mid;
+      }
+      const len = targetY <= 0 ? 0 : lo;
+      path.style.strokeDashoffset = `${L - len}`;
+      const pt = path.getPointAtLength(len);
+      tip.setAttribute("cx", pt.x);
+      tip.setAttribute("cy", pt.y);
+      tip.style.opacity = len > 1 ? 1 : 0;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [geo]);
+
+  return (
+    <div className="board" ref={boardRef}>
+      <svg
+        className="thread-svg"
+        width={geo.w}
+        height={geo.h}
+        viewBox={`0 0 ${geo.w || 1} ${geo.h || 1}`}
+        aria-hidden="true"
+      >
+        <path className="thread-ghost" d={geo.d} />
+        <path className="thread" d={geo.d} ref={threadRef} />
+        <circle className="thread-tip" r="6" cx="0" cy="0" ref={tipRef} />
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+// ─── PAGE PARTS ──────────────────────────────────────────────────────────────
 
 function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -397,19 +269,49 @@ function Navbar({ theme, toggleTheme }) {
   const isDark = theme === "dark";
   return (
     <nav className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
-      <div className="nav-logo">AB</div>
+      <a className="nav-logo" href="#hero">AB</a>
       <div className="nav-links">
         {links.map((l) => (
           <a key={l} href={`#${l.toLowerCase()}`} className="nav-link">{l}</a>
         ))}
       </div>
-      <button className="theme-toggle" onClick={toggleTheme} title={isDark ? "Switch to Light" : "Switch to Dark"}>
-        <span className="theme-toggle-icon">{isDark ? "🌙" : "☀️"}</span>
-        <span className="theme-toggle-track">
-          <span className={`theme-toggle-thumb ${isDark ? "" : "theme-toggle-thumb-light"}`} />
-        </span>
+      <button
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+        title={isDark ? "Switch to Light" : "Switch to Dark"}
+      >
+        {isDark ? "🌙" : "☀️"}
       </button>
     </nav>
+  );
+}
+
+function ContactNote() {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard
+      .writeText(DATA.email)
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1800);
+      })
+      .catch(() => {});
+  };
+  return (
+    <Note color="yellow" rot={-1.2} width={620} tape badge="say hi!">
+      <Write text="Let's talk" />
+      <p className="hand-text line" style={{ "--j": 1 }}>Have an idea or a role in mind? Write to me here:</p>
+      <a className="mail-link line" style={{ "--j": 2 }} href={`mailto:${DATA.email}`}>
+        <mark className="hl">{DATA.email}</mark>
+      </a>
+      <div className="meta line" style={{ "--j": 3 }}>📍 {DATA.location}</div>
+      <div className="cta line" style={{ "--j": 4 }}>
+        <a className="btn btn-primary" href={`mailto:${DATA.email}`}>Say hello →</a>
+        <button className="btn btn-ghost" onClick={copy}>{copied ? "Copied ✓" : "Copy email"}</button>
+      </div>
+    </Note>
   );
 }
 
@@ -419,33 +321,31 @@ export default function Portfolio() {
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
   const isLight = theme === "light";
 
-  const themeVars = isLight ? `
-    --bg: #f4f6f8;
-    --bg-2: #edf0f3;
-    --bg-card: #ffffff;
-    --bg-card-hover: #f0f4f8;
-    --accent: #0a8f6a;
-    --accent-dim: rgba(10,143,106,0.10);
-    --accent-glow: rgba(10,143,106,0.22);
-    --text: #0f1923;
-    --text-muted: #4a5e72;
-    --text-faint: #a0b0c0;
-    --border: rgba(10,143,106,0.16);
-    --border-strong: rgba(10,143,106,0.32);
-  ` : `
-    --bg: #080c10;
-    --bg-2: #0d1117;
-    --bg-card: #111820;
-    --bg-card-hover: #151e28;
-    --accent: #63dcb9;
-    --accent-dim: rgba(99,220,185,0.12);
-    --accent-glow: rgba(99,220,185,0.25);
-    --text: #e8edf2;
-    --text-muted: #7a8fa3;
-    --text-faint: #3a4a5a;
-    --border: rgba(99,220,185,0.14);
-    --border-strong: rgba(99,220,185,0.28);
+  const themeVars = isLight
+    ? `
+    --bg: #f4efe3;
+    --dot: #d6cdb8;
+    --text: #2a2733;
+    --text-muted: #6b6659;
+    --nav-bg: rgba(244,239,227,0.86);
+    --border: rgba(0,0,0,0.12);
+    --ghost: rgba(0,0,0,0.22);
+  `
+    : `
+    --bg: #181b20;
+    --dot: #2d3239;
+    --text: #ece7da;
+    --text-muted: #a8a395;
+    --nav-bg: rgba(24,27,32,0.86);
+    --border: rgba(255,255,255,0.12);
+    --ghost: rgba(255,255,255,0.22);
   `;
+
+  const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const expColors = ["green", "blue", "orange"];
+  const expRot = [1.3, -1.2, 1];
+  const projColors = ["pink", "blue", "green", "orange", "lilac"];
+  const projRot = [-1.6, 1.4, 1.2, -1.3, -0.8];
 
   return (
     <>
@@ -453,13 +353,142 @@ export default function Portfolio() {
       <style>{`:root { ${themeVars} }`}</style>
       <div className="portfolio-root">
         <Navbar theme={theme} toggleTheme={toggleTheme} />
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <SkillsSection />
-        <ProjectsSection />
-        <EducationSection />
-        <ContactSection />
+
+        <Board>
+          {/* 1 — HERO */}
+          <Row align="center" hero id="hero">
+            <Note color="yellow" rot={-1.5} width={640} tape>
+              <div className="stamp">AB</div>
+              <div className="hand-label line" style={{ "--j": 0 }}>Hello, I'm</div>
+              <Write as="h1" text={DATA.name} className="hero-title" />
+              <div className="role-badge line" style={{ "--j": 1 }}>★ Frontend Engineer</div>
+              <p className="hand-text line" style={{ "--j": 2 }}>{DATA.tagline}</p>
+              <div className="pills line" style={{ "--j": 3 }}>
+                {DATA.skills.slice(0, 5).map((s) => (
+                  <span key={s} className="scribble">{s}</span>
+                ))}
+              </div>
+              <div className="cta line" style={{ "--j": 4 }}>
+                <button className="btn btn-primary" onClick={() => go("contact")}>Get in Touch</button>
+                <button className="btn btn-ghost" onClick={() => go("projects")}>View Work</button>
+              </div>
+            </Note>
+            <div className="scroll-hint" aria-hidden="true">
+              <span>scroll down</span>
+              <svg width="40" height="60" viewBox="0 0 40 60">
+                <path d="M20 2 C 6 20, 34 30, 20 52 M10 42 L20 54 L31 41" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </Row>
+
+          {/* 2 — ABOUT */}
+          <Row align="right" id="about">
+            <Note color="pink" rot={1.2} width={580} badge="important!">
+              <Write text="About me" />
+              <p className="hand-text line" style={{ "--j": 1 }}>
+                <Highlighted text={DATA.about} words={HIGHLIGHTS} />
+              </p>
+              <div className="meta line" style={{ "--j": 2 }}>📧 {DATA.email}</div>
+              <div className="meta line" style={{ "--j": 3 }}>📍 {DATA.location}</div>
+            </Note>
+          </Row>
+
+          {/* 3 — QUICK FACTS */}
+          <Row align="left">
+            <Note color="blue" rot={-1.4} width={400}>
+              <Write text="Quick facts" />
+              {STATS.map((s, i) => (
+                <div className="fact line" style={{ "--j": i + 1 }} key={s.label}>
+                  <span className="fact-num">{s.value}</span>
+                  <span>{s.label}</span>
+                </div>
+              ))}
+            </Note>
+          </Row>
+
+          {/* 4 — EXPERIENCE (one note per job) */}
+          {DATA.experience.map((exp, i) => (
+            <Row key={exp.company} align={i % 2 === 0 ? "right" : "left"} id={i === 0 ? "experience" : undefined}>
+              <Note color={expColors[i]} rot={expRot[i]} width={580} tape={i === 1}>
+                <div className="period">{exp.period}</div>
+                <Write text={exp.company} />
+                <div className="role line" style={{ "--j": 1 }}>{exp.role} · {exp.location}</div>
+                <ul className="bullets">
+                  {exp.bullets.map((b, j) => (
+                    <li className="line" style={{ "--j": j + 2 }} key={j}>{b}</li>
+                  ))}
+                </ul>
+              </Note>
+            </Row>
+          ))}
+
+          {/* 5 — SKILLS (two notes per row) */}
+          {[0, 2].map((start) => (
+            <Pair key={start} id={start === 0 ? "skills" : undefined}>
+              {DATA.skillGroups.slice(start, start + 2).map((group, k) => (
+                <Note
+                  key={group.label}
+                  color={["yellow", "lilac", "pink", "green"][start + k]}
+                  rot={[-1.5, 1.3, 1.2, -1.1][start + k]}
+                  width={440}
+                  badge={start + k === 0 ? "must know" : undefined}
+                >
+                  <Write text={group.label} />
+                  <div className="chips">
+                    {group.items.map((skill, n) => (
+                      <span className="scribble line" style={{ "--j": n + 1 }} key={skill}>
+                        <span className="chip-icon">{SKILL_ICONS[skill] || "⚡"}</span> {skill}
+                      </span>
+                    ))}
+                  </div>
+                </Note>
+              ))}
+            </Pair>
+          ))}
+
+          {/* 6 — PROJECTS (small notes, two per row) */}
+          {[0, 2, 4].map((start) => {
+            const items = DATA.projects.slice(start, start + 2);
+            const notes = items.map((proj, k) => {
+              const i = start + k;
+              return (
+                <Note key={proj.name} color={projColors[i]} rot={projRot[i]} width={340}>
+                  <div className="proj-num">#0{i + 1}</div>
+                  <Write text={proj.name} />
+                  <p className="hand-text line" style={{ "--j": 1 }}>{proj.desc}</p>
+                  <div className="doodle-arrow line" style={{ "--j": 2 }}>→</div>
+                </Note>
+              );
+            });
+            return items.length === 2 ? (
+              <Pair key={start} id={start === 0 ? "projects" : undefined}>{notes}</Pair>
+            ) : (
+              <Row key={start} align="center">{notes}</Row>
+            );
+          })}
+
+          {/* 7 — EDUCATION */}
+          <Row align="left" id="education">
+            <Note color="lilac" rot={1.1} width={520}>
+              <Write text="Education" />
+              {DATA.education.map((e) => (
+                <div key={e.degree}>
+                  <div className="period line" style={{ "--j": 1 }}>{e.year}</div>
+                  <div className="degree line" style={{ "--j": 2 }}>{e.degree}</div>
+                  {e.institution && <div className="meta line" style={{ "--j": 3 }}>{e.institution}</div>}
+                  {e.note && <span className="scribble line" style={{ "--j": 4 }}>{e.note}</span>}
+                </div>
+              ))}
+            </Note>
+          </Row>
+
+          {/* 8 — CONTACT */}
+          <Row align="center" id="contact">
+            <ContactNote />
+          </Row>
+        </Board>
+
+        <p className="footer-note">Designed &amp; built by Akash Barman · {new Date().getFullYear()}</p>
       </div>
     </>
   );
@@ -467,603 +496,312 @@ export default function Portfolio() {
 
 // ─── STYLES ───────────────────────────────────────────────────────────────────
 const CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Permanent+Marker&display=swap');
 
   :root {
-    --bg: #080c10;
-    --bg-2: #0d1117;
-    --bg-card: #111820;
-    --bg-card-hover: #151e28;
-    --accent: #63dcb9;
-    --accent-dim: rgba(99,220,185,0.12);
-    --accent-glow: rgba(99,220,185,0.25);
-    --text: #e8edf2;
-    --text-muted: #7a8fa3;
-    --text-faint: #3a4a5a;
-    --border: rgba(99,220,185,0.14);
-    --border-strong: rgba(99,220,185,0.28);
-    --font-display: 'Syne', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-    --radius: 16px;
-    --radius-lg: 28px;
+    --bg: #181b20;
+    --dot: #2d3239;
+    --text: #ece7da;
+    --text-muted: #a8a395;
+    --nav-bg: rgba(24,27,32,0.86);
+    --border: rgba(255,255,255,0.12);
+    --ghost: rgba(255,255,255,0.22);
+    --ink: #2a2733;
+    --red: #d9372b;
+    --blue-pen: #2457c5;
+    --font-hand: 'Caveat', cursive;
+    --font-marker: 'Permanent Marker', cursive;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-display);
+    font-family: var(--font-hand);
     overflow-x: hidden;
+    transition: background-color 0.4s, color 0.4s;
   }
-
   a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  .portfolio-root {
+    min-height: 100vh;
+    background-image: radial-gradient(var(--dot) 1.3px, transparent 1.4px);
+    background-size: 30px 30px;
+  }
 
   /* ── NAVBAR ── */
   .navbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 48px;
-    transition: all 0.35s ease;
+    padding: 16px 40px;
+    transition: background-color 0.3s, padding 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
   }
   .navbar-scrolled {
-    background: rgba(8,12,16,0.85);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 48px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px dashed var(--border);
+    padding: 10px 40px;
   }
   .nav-logo {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent);
-    width: 40px; height: 40px;
-    border: 1.5px solid var(--border-strong);
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-marker); font-size: 18px; color: var(--red);
+    width: 44px; height: 44px; border: 2.5px solid var(--red);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transform: rotate(-8deg); transition: transform 0.4s var(--ease);
   }
-  .nav-links { display: flex; gap: 32px; }
+  .nav-logo:hover { transform: rotate(8deg) scale(1.08); }
+  .nav-links { display: flex; gap: 26px; }
   .nav-link {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
+    font-size: 24px; font-weight: 600; color: var(--text-muted);
     transition: color 0.2s;
-    text-transform: uppercase;
   }
-  .nav-link:hover { color: var(--accent); }
-
-  /* ── HERO ── */
-  .hero {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-    overflow: hidden;
-    padding: 100px 48px 80px;
-  }
-  .hero-bg-grid {
-    position: absolute; inset: -20%;
-    background-image:
-      linear-gradient(rgba(99,220,185,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(99,220,185,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-    will-change: transform;
-  }
-  .hero-lines {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-  }
-  .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    will-change: transform;
-    transition: transform 0.15s ease-out;
-  }
-  .orb-1 {
-    width: 480px; height: 480px;
-    background: radial-gradient(circle, rgba(99,220,185,0.13) 0%, transparent 70%);
-    top: -80px; right: -60px;
-  }
-  .orb-2 {
-    width: 360px; height: 360px;
-    background: radial-gradient(circle, rgba(56,120,220,0.10) 0%, transparent 70%);
-    bottom: 40px; left: -80px;
-  }
-  .orb-3 {
-    width: 240px; height: 240px;
-    background: radial-gradient(circle, rgba(220,99,185,0.08) 0%, transparent 70%);
-    top: 40%; right: 30%;
-  }
-
-  .hero-card {
-    position: relative; z-index: 2;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 56px 64px;
-    max-width: 860px; width: 100%;
-    display: flex; align-items: center; gap: 56px;
-    box-shadow: 0 32px 80px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
-  }
-  .hero-card-inner { flex: 1; }
-
-  .hero-badge {
-    display: inline-flex; align-items: center;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-dim);
-    border: 1px solid var(--border-strong);
-    border-radius: 100px;
-    padding: 6px 16px;
-    margin-bottom: 24px;
-  }
-  .hero-badge::before { content: '●'; margin-right: 8px; font-size: 8px; animation: blink 1.4s infinite; }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
-
-  .hero-name {
-    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    margin-bottom: 18px;
-  }
-  .hero-name-first { display: block; color: var(--text); }
-  .hero-name-last { display: block; color: var(--accent); }
-
-  .hero-tagline {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-muted);
-    line-height: 1.7;
-    margin-bottom: 28px;
-    max-width: 380px;
-  }
-
-  .hero-skills-strip {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 36px;
-  }
-  .skill-pill {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--text-faint);
-    border-radius: 100px;
-    padding: 5px 12px;
-    transition: all 0.2s;
-  }
-  .skill-pill:hover { color: var(--accent); border-color: var(--border-strong); }
-
-  .hero-cta { display: flex; gap: 14px; }
-  .btn-primary, .btn-ghost { cursor: pointer; border: none; font-family: var(--font-mono); }
-  .btn-primary {
-    display: inline-flex; align-items: center;
-    background: var(--accent);
-    color: #080c10;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 13px 28px;
-    border-radius: 100px;
-    transition: all 0.25s;
-    box-shadow: 0 0 0 0 var(--accent-glow);
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 32px var(--accent-glow);
-  }
-  .btn-ghost {
-    display: inline-flex; align-items: center;
-    color: var(--text-muted);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    padding: 13px 28px;
-    border-radius: 100px;
-    border: 1px solid var(--border-strong);
-    background: transparent;
-    transition: all 0.25s;
-  }
-  .btn-ghost:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-
-  .hero-avatar {
-    position: relative;
-    width: 160px; height: 160px;
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .avatar-ring {
-    position: absolute; inset: 0;
-    border-radius: 50%;
-    border: 1.5px solid var(--border-strong);
-    animation: spin-slow 12s linear infinite;
-  }
-  .avatar-ring-2 {
-    inset: 14px;
-    border-color: rgba(99,220,185,0.2);
-    animation-direction: reverse;
-    animation-duration: 8s;
-  }
-  @keyframes spin-slow { to { transform: rotate(360deg); } }
-  .avatar-initials {
-    width: 110px; height: 110px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--bg-2) 0%, #182030 100%);
-    border: 2px solid var(--border-strong);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: 2px;
-    box-shadow: 0 0 40px var(--accent-glow);
-  }
-
-  .hero-scroll-hint {
-    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    font-family: var(--font-mono); font-size: 10px;
-    letter-spacing: 0.15em; color: var(--text-faint);
-    text-transform: uppercase;
-    animation: fade-up 1s 1s both;
-  }
-  .scroll-line {
-    width: 1px; height: 40px;
-    background: linear-gradient(to bottom, var(--text-faint), transparent);
-    animation: extend 1.5s ease-in-out infinite;
-  }
-  @keyframes extend { 0%,100%{height:40px;opacity:1} 50%{height:60px;opacity:0.5} }
-  @keyframes fade-up { from{opacity:0;transform:translateX(-50%) translateY(12px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
-
-  /* ── REVEAL ANIMATION ── */
-  .reveal-wrap { opacity: 0; transform: translateY(48px); transition: all 0.75s cubic-bezier(0.22,1,0.36,1); }
-  .reveal-wrap.revealed { opacity: 1; transform: none; }
-
-  /* ── SECTION SHARED ── */
-  .section { padding: 110px 48px; position: relative; }
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
-  .section-heading {
-    font-size: clamp(2.2rem, 4vw, 3.6rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin-bottom: 56px;
-  }
-  .section-heading em { color: var(--accent); font-style: normal; }
-
-  /* ── ABOUT ── */
-  .about-section { max-width: 1200px; margin: 0 auto; }
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .about-body {
-    font-size: 16px;
-    line-height: 1.85;
-    color: var(--text-muted);
-    margin-bottom: 32px;
-  }
-  .contact-row { display: flex; flex-direction: column; gap: 10px; }
-  .contact-chip {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .about-stat-col {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-  }
-  .stat-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px 24px;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .stat-card:hover { border-color: var(--border-strong); transform: translateY(-4px); }
-  .stat-num {
-    font-size: 2.8rem;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.04em;
-    line-height: 1;
-    margin-bottom: 8px;
-  }
-  .stat-lbl {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-faint);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  /* ── EXPERIENCE ── */
-  .exp-section { max-width: 1200px; margin: 0 auto; }
-  .exp-section .section-heading { margin-bottom: 40px; }
-  .timeline { position: relative; padding-left: 32px; }
-  .timeline::before {
-    content: '';
-    position: absolute; left: 0; top: 8px; bottom: 8px;
-    width: 1px;
-    background: linear-gradient(to bottom, var(--border-strong), transparent);
-  }
-  .timeline-item {
-    position: relative;
-    padding: 0 0 48px 32px;
-    opacity: 0;
-    transform: translateX(-16px);
-    transition: all 0.5s ease;
-  }
-  .revealed .timeline-item { opacity: 1; transform: none; }
-  .timeline-dot {
-    position: absolute; left: -5px; top: 8px;
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
-  }
-  .exp-period {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-faint);
-    letter-spacing: 0.08em;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-  }
-  .exp-company {
-    font-size: 20px;
-    font-weight: 700;
+  .nav-link:hover {
     color: var(--text);
-    margin-bottom: 6px;
+    text-decoration: underline wavy var(--red);
+    text-underline-offset: 6px;
   }
-  .exp-role {
-    font-family: var(--font-mono);
-    font-size: 13px;
-    color: var(--text-muted);
+  .theme-toggle {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 2px dashed var(--border); font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.4s var(--ease), border-color 0.2s;
   }
+  .theme-toggle:hover { transform: rotate(25deg) scale(1.08); border-color: var(--red); }
 
-  /* ── SKILLS ── */
-  .skills-section { position: relative; overflow: hidden; }
-  .skills-parallax-bg {
-    position: absolute; inset: -20%; z-index: 0;
+  /* ── BOARD + THREAD ── */
+  .board {
+    position: relative;
+    max-width: 1180px; margin: 0 auto;
+    padding: 0 28px 60px;
+  }
+  .board > .stack-item + .stack-item { margin-top: 110px; }
+  .thread-svg { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; overflow: visible; }
+  .thread-ghost { fill: none; stroke: var(--ghost); stroke-width: 2; stroke-dasharray: 3 10; stroke-linecap: round; }
+  .thread {
+    fill: none; stroke: var(--red); stroke-width: 3.2; stroke-linecap: round;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35));
+  }
+  .thread-tip { fill: var(--red); opacity: 0; filter: drop-shadow(0 0 8px var(--red)); }
+
+  /* ── ROWS ── */
+  .note-row { display: flex; position: relative; scroll-margin-top: 90px; }
+  .align-left { justify-content: flex-start; }
+  .align-right { justify-content: flex-end; }
+  .align-center { justify-content: center; }
+  .row-hero { min-height: 100vh; align-items: center; padding-top: 90px; padding-bottom: 60px; }
+  .note-pair {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;
+    scroll-margin-top: 90px;
+  }
+  .note-pair .note:nth-child(2) { margin-top: 90px; }
+
+  .scroll-hint {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 24px; color: var(--text-muted);
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+
+  /* ── STICKY NOTE ── */
+  .note {
+    position: relative; z-index: 2;
+    width: min(var(--w, 460px), 100%);
+    transform: rotate(var(--rot, 0deg));
+    --hl: #ffe34d;
+  }
+  .note-yellow { --paper: #fff3a0; --hl: #8fdcff; }
+  .note-pink   { --paper: #ffc8da; }
+  .note-blue   { --paper: #bfe2ff; }
+  .note-green  { --paper: #c8f0bd; }
+  .note-orange { --paper: #ffd7a6; --hl: #fff176; }
+  .note-lilac  { --paper: #e2d1ff; }
+
+  .paper {
+    position: relative;
+    padding: 40px 32px 34px;
     background:
-      radial-gradient(circle at 80% 20%, rgba(99,220,185,0.06) 0%, transparent 50%),
-      radial-gradient(circle at 20% 80%, rgba(56,120,220,0.05) 0%, transparent 50%);
-    will-change: transform;
+      linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0) 22%),
+      var(--paper);
+    color: var(--ink);
+    font-size: 24px; line-height: 1.35;
+    border-radius: 2px 2px 8px 2px;
+    box-shadow: 0 2px 2px rgba(0,0,0,0.12), 0 18px 28px -6px rgba(0,0,0,0.38);
+    transform-origin: 50% 0;
+    opacity: 0;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s;
   }
-  .skills-section .reveal-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 16px;
+  .paper::after {
+    content: ''; position: absolute; right: 0; bottom: 0; width: 40px; height: 40px;
+    background: linear-gradient(135deg, transparent 50%, rgba(0,0,0,0.14) 50%);
+    border-radius: 0 0 8px 0;
   }
-  .skill-card {
-    position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px 20px;
-    cursor: default;
-    overflow: hidden;
-    transition: transform 0.3s ease, border-color 0.3s;
-    opacity: 0; transform: scale(0.9);
-    animation: none;
+  .paper:hover {
+    transform: translateY(-5px) rotate(0.8deg);
+    box-shadow: 0 3px 3px rgba(0,0,0,0.12), 0 28px 36px -8px rgba(0,0,0,0.45);
   }
-  .revealed .skill-card { opacity: 1; transform: scale(1); transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s; }
-  .skill-card:hover { transform: translateY(-6px) scale(1.03); border-color: var(--border-strong); }
-  .skill-card:hover .skill-glow { opacity: 1; }
-  .skill-card-inner { position: relative; z-index: 1; text-align: center; }
-  .skill-icon { font-size: 28px; margin-bottom: 10px; display: block; }
-  .skill-name { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
-  .skill-glow {
-    position: absolute; inset: 0;
-    background: radial-gradient(circle at center, var(--accent-dim) 0%, transparent 70%);
-    opacity: 0; transition: opacity 0.3s;
-    pointer-events: none;
+  .note.in .paper { opacity: 1; animation: swing 1.3s var(--ease) backwards; }
+  @keyframes swing {
+    0%   { transform: rotate(-10deg) translateY(-34px); opacity: 0; }
+    35%  { opacity: 1; }
+    55%  { transform: rotate(5deg); }
+    75%  { transform: rotate(-2.5deg); }
+    100% { transform: rotate(0deg); }
   }
 
-  /* ── PROJECTS ── */
-  .projects-section { max-width: 1200px; margin: 0 auto; }
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
+  .pin {
+    position: absolute; top: -10px; left: 50%; z-index: 3;
+    width: 22px; height: 22px; margin-left: -11px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9a90, #d32f2f 55%, #8e1b1b);
+    box-shadow: 0 5px 7px rgba(0,0,0,0.45);
   }
-  .proj-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 36px 32px;
-    position: relative;
-    overflow: hidden;
-    cursor: default;
-    transition: all 0.3s ease;
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .proj-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    opacity: 0; transition: opacity 0.3s;
-  }
-  .proj-card:hover { transform: translateY(-6px); border-color: var(--border-strong); background: var(--bg-card-hover); }
-  .proj-card:hover::before { opacity: 1; }
-  .proj-number {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-faint);
-    letter-spacing: 0.12em;
-  }
-  .proj-name { font-size: 20px; font-weight: 700; color: var(--text); }
-  .proj-desc { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); line-height: 1.7; flex: 1; }
-  .proj-arrow {
-    font-size: 18px; color: var(--accent);
-    transition: transform 0.2s;
-  }
-  .proj-card:hover .proj-arrow { transform: translateX(6px); }
+  .note.in .pin { animation: pin-in 0.45s ease backwards; }
+  @keyframes pin-in { from { transform: scale(1.9); opacity: 0; } }
 
-  /* ── EDUCATION ── */
-  .edu-section { max-width: 1200px; margin: 0 auto; }
-  .edu-list { display: flex; flex-direction: column; gap: 24px; }
-  .edu-item {
-    display: flex; align-items: center; gap: 32px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 32px;
-    transition: border-color 0.25s, transform 0.25s;
+  .tape {
+    position: absolute; top: -10px; left: -26px; z-index: 3;
+    width: 96px; height: 28px; transform: rotate(-34deg);
+    background: rgba(255,255,255,0.55);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
-  .edu-item:hover { border-color: var(--border-strong); transform: translateX(6px); }
-  .edu-year {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--accent);
-    min-width: 120px;
-    letter-spacing: 0.06em;
-  }
-  .edu-degree { font-size: 16px; font-weight: 600; color: var(--text); }
 
-  /* ── CONTACT ── */
-  .contact-section { position: relative; overflow: hidden; }
-  .contact-parallax-bg {
-    position: absolute; inset: -20%; z-index: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(99,220,185,0.07) 0%, transparent 55%);
-    will-change: transform;
+  .badge {
+    position: absolute; top: 14px; right: 18px;
+    font-family: var(--font-marker); font-size: 15px; letter-spacing: 0.04em;
+    color: var(--red); border: 2px solid var(--red); border-radius: 6px;
+    padding: 1px 9px; transform: rotate(6deg); opacity: 0.9;
   }
-  .contact-section .reveal-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 56px; }
-  .contact-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 36px 28px;
-    display: flex; flex-direction: column; gap: 10px;
-    transition: all 0.3s ease;
+  .note.in .badge { animation: stamp 0.5s var(--ease) 1.5s backwards; }
+  @keyframes stamp { from { transform: rotate(6deg) scale(2.4); opacity: 0; } }
+
+  /* ── TEXT ON NOTES ── */
+  .note-title {
+    position: relative; width: fit-content; max-width: 100%;
+    font-family: var(--font-marker); font-weight: 400;
+    font-size: 34px; line-height: 1.15; color: var(--ink);
+    margin-bottom: 14px;
   }
-  .contact-card:hover { transform: translateY(-6px); border-color: var(--border-strong); background: var(--bg-card-hover); }
-  .contact-card-icon { font-size: 28px; }
-  .contact-card-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: var(--text-faint);
-    text-transform: uppercase;
+  .hero-title { font-size: clamp(2.8rem, 8vw, 5rem); line-height: 1.02; }
+  .write { display: inline-block; }
+  .note.in .write { animation: write 1.1s steps(var(--n)) 0.6s backwards; }
+  @keyframes write {
+    from { clip-path: inset(-8px 100% -8px -8px); }
+    to   { clip-path: inset(-8px -8px -8px -8px); }
   }
-  .contact-card-value { font-size: 14px; color: var(--text-muted); font-family: var(--font-mono); word-break: break-all; }
+  .squig {
+    display: block; width: 100%; height: 8px; margin-top: 4px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23d9372b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center;
+    background-size: 24px 8px;
+  }
+  .note.in .squig { animation: grow 0.8s ease 1.5s backwards; }
+  @keyframes grow { from { width: 0; } }
+
+  .line { display: block; }
+  .note.in .line { animation: ink 0.7s var(--ease) backwards; animation-delay: calc(var(--j, 0) * 130ms + 900ms); }
+  @keyframes ink { from { opacity: 0; transform: translateX(-10px); } }
+
+  .hand-label { font-size: 28px; color: var(--blue-pen); transform: rotate(-2deg); margin-bottom: -4px; }
+  .role-badge {
+    font-family: var(--font-marker); font-size: 15px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--red); margin: 8px 0 12px;
+  }
+  .hand-text { margin-bottom: 14px; }
+  .meta { font-size: 22px; color: #4a4658; margin-top: 4px; }
+  .period { font-family: var(--font-marker); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+  .role { color: var(--blue-pen); font-size: 25px; margin-bottom: 12px; font-weight: 600; }
+  .degree { font-size: 27px; font-weight: 600; margin-bottom: 6px; }
+
+  .stamp {
+    position: absolute; top: 26px; right: 28px; width: 76px; height: 76px;
+    border: 3px solid var(--red); color: var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-marker); font-size: 26px;
+    transform: rotate(14deg); opacity: 0.85;
+  }
+  .note.in .stamp { animation: stamp-big 0.55s var(--ease) 1.7s backwards; }
+  @keyframes stamp-big { from { transform: rotate(14deg) scale(2.4); opacity: 0; } }
+
+  /* highlighter pen */
+  .hl {
+    color: inherit; background-color: transparent;
+    background-image: linear-gradient(transparent 52%, var(--hl) 52%, var(--hl) 92%, transparent 92%);
+    background-repeat: no-repeat; background-size: 0% 100%;
+    padding: 0 3px;
+    transition: background-size 0.9s ease 1.3s;
+  }
+  .note.in .hl { background-size: 100% 100%; }
+
+  /* hand-drawn circles around words */
+  .scribble {
+    display: inline-block; padding: 1px 14px;
+    border: 2px solid var(--blue-pen); color: var(--blue-pen);
+    border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    font-size: 22px; font-weight: 600;
+    transition: transform 0.25s var(--ease), background-color 0.25s;
+  }
+  .scribble:hover { transform: rotate(-3deg) scale(1.08); background: rgba(36,87,197,0.1); }
+  .pills, .chips { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 22px; }
+  .chips { margin-bottom: 4px; }
+  .chip-icon { font-size: 17px; }
+
+  .bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bullets li { position: relative; padding-left: 28px; }
+  .bullets li::before { content: '→'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+  .fact { display: flex; align-items: baseline; gap: 14px; }
+  .fact-num { font-family: var(--font-marker); font-size: 34px; color: var(--red); min-width: 74px; }
+
+  .proj-num { font-family: var(--font-marker); font-size: 20px; color: var(--red); margin-bottom: 2px; }
+  .doodle-arrow { font-size: 34px; color: var(--red); font-weight: 700; width: fit-content; transition: transform 0.3s var(--ease); }
+  .paper:hover .doodle-arrow { transform: translateX(10px); }
+
+  .mail-link { font-size: clamp(1.4rem, 3.6vw, 2.2rem); font-weight: 700; word-break: break-all; margin: 4px 0 8px; width: fit-content; }
+  .mail-link:hover { color: var(--blue-pen); }
+
+  /* buttons */
+  .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+  .btn {
+    display: inline-block; cursor: pointer;
+    font-family: var(--font-marker); font-size: 16px; letter-spacing: 0.03em;
+    padding: 10px 22px; border: 2.5px solid var(--ink);
+    border-radius: 255px 14px 225px 14px / 14px 225px 14px 255px;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s;
+  }
+  .btn-primary { background: var(--ink); color: #fff3a0; box-shadow: 4px 4px 0 var(--red); }
+  .btn-primary:hover { transform: translate(-2px, -2px) rotate(-1.5deg); box-shadow: 7px 7px 0 var(--red); }
+  .btn-ghost { background: transparent; color: var(--ink); box-shadow: 4px 4px 0 rgba(0,0,0,0.18); }
+  .btn-ghost:hover { transform: translate(-2px, -2px) rotate(1.5deg); box-shadow: 7px 7px 0 rgba(0,0,0,0.25); }
+
   .footer-note {
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-faint);
-    letter-spacing: 0.06em;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
+    text-align: center; color: var(--text-muted);
+    font-size: 24px; padding: 50px 20px 50px;
   }
 
-  /* ── EXPERIENCE ACCORDION ── */
-  .exp-header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 16px;
-  }
-  .exp-toggle {
-    font-family: var(--font-mono);
-    font-size: 20px;
-    color: var(--accent);
-    line-height: 1;
-    min-width: 24px;
-    text-align: center;
-    margin-top: 20px;
-    transition: transform 0.2s;
-  }
-  .exp-bullets {
-    margin-top: 18px;
-    padding-left: 18px;
-    display: flex; flex-direction: column; gap: 10px;
-    animation: fade-in-down 0.3s ease;
-  }
-  @keyframes fade-in-down { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:none} }
-  .exp-bullets li {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.8;
-    list-style: none;
-    padding-left: 16px;
-    position: relative;
-  }
-  .exp-bullets li::before {
-    content: '▸';
-    position: absolute; left: 0;
-    color: var(--accent);
-    font-size: 10px;
-    top: 2px;
-  }
-
-  /* ── SKILL GROUPS ── */
-  .skill-groups { display: flex; flex-direction: column; gap: 40px; }
-  .skill-group-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .skill-group-label::after {
-    content: '';
-    flex: 1; height: 1px;
-    background: var(--border);
-  }
-  .skill-group-chips {
-    display: flex; flex-wrap: wrap; gap: 12px;
-  }
-  .skill-group-chips .skill-card {
-    width: auto; min-width: 120px;
-    padding: 16px 20px;
-  }
-  .skill-group-chips .skill-card-inner {
-    display: flex; align-items: center; gap: 10px;
-    text-align: left;
-  }
-  .skill-group-chips .skill-icon { font-size: 18px; margin-bottom: 0; }
-  .skill-group-chips .skill-name { font-size: 11px; }
-
-  /* ── EDUCATION DETAIL ── */
-  .edu-detail { display: flex; flex-direction: column; gap: 4px; }
-  .edu-inst {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-  .edu-note {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.06em;
-  }
-
-
-  @media (max-width: 900px) {
-    .hero-card { flex-direction: column; padding: 40px 28px; }
-    .hero-avatar { order: -1; }
-    .about-grid { grid-template-columns: 1fr; }
-    .navbar { padding: 16px 20px; }
-    .navbar-scrolled { padding: 12px 20px; }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .navbar, .navbar-scrolled { padding: 10px 18px; }
     .nav-links { display: none; }
-    .section { padding: 80px 20px; }
-    .hero { padding: 100px 20px 70px; }
+    .board { padding: 0 16px 40px; }
+    .board > .stack-item + .stack-item { margin-top: 84px; }
+    .note-pair { flex-direction: column; align-items: stretch; gap: 84px; }
+    .note-pair .note:nth-child(2) { margin-top: 0; }
+    .note-pair .note { width: 100%; }
+    .paper { padding: 36px 22px 30px; font-size: 22px; }
+    .note-title { font-size: 30px; }
+    .stamp { width: 60px; height: 60px; font-size: 20px; top: 20px; right: 18px; }
+    .row-hero { padding-top: 80px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 `;
