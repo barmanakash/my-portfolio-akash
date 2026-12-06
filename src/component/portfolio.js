@@ -51,30 +51,58 @@ const DATA = {
   projects: [
     {
       name: "makeColors",
-      desc: "Digital agency site for full-stack web apps with AI integration",
+      desc: "Agency website with an animated hero, services pages, dark / light theme and a working contact API",
       long:
-        "makeColors is my digital agency website: a dark-themed, conversion-focused landing page that presents what I build — full-stack web applications with AI agents, chatbots and RAG pipelines wired directly into the product, so the intelligence is part of the system and not a feature bolted on afterwards. The hero pairs a bold serif headline with an animated product mockup (browser UI, code editor, live AI support-agent chat and a colour palette), followed by a scrolling tech-stack marquee and clear 'Start a project' calls to action.",
+        "makeColors is the website for my digital agency: a multi-page React app with a Python FastAPI backend. Visitors move between the Home, Services, How it works, About and Contact pages using client-side routing. The hero is a parallax 'digital studio' scene built with only React and CSS — a mock browser window, a typing code editor, an animated AI chat and a colour palette that tilt with the mouse. The Services page renders 11 services from a single data file that the footer reuses for its links, and the Contact page has a validated form that posts to the FastAPI backend, which checks the data with Pydantic and saves each message to a JSON file.",
       highlights: [
-        "Hero with animated product mockup: browser UI, code editor and AI support-agent chat",
-        "Scrolling tech marquee: AI Agents, Chatbots, CI/CD, REST APIs, React, Next.js, TypeScript, Node.js, Express, MongoDB",
-        "Sticky navigation with Services, How it works, About and Contact, plus a 'Start a project' CTA",
-        "Light / dark theme toggle",
+        "Multi-page React 19 site with React Router: Home, Services, How it works, About and Contact",
+        "Hero 'digital studio' scene in pure React + CSS: mouse-parallax layers, typing code editor, animated chat and orbiting tech chips (no animation libraries)",
+        "Dark / light theme toggle that remembers your choice (localStorage) and cross-fades smoothly",
+        "Site-wide motion layer: scroll-reveal animations, scroll progress bar, back-to-top button, cursor glow and card spotlight",
+        "Services page driven by one data file (11 services) that also builds the footer links",
+        "Contact form with loading / success / error states, posting to a FastAPI endpoint with email and length validation",
       ],
-      tags: ["Agency website", "Full-stack", "AI integration", "Dark / Light theme"],
+      skills: [
+        "React 19",
+        "React Router",
+        "JavaScript (ES6+)",
+        "HTML5 & CSS3",
+        "CSS animations",
+        "Responsive design",
+        "Python",
+        "FastAPI",
+        "Pydantic validation",
+        "REST API",
+      ],
       image: "/makecolors-home.png",
     },
     {
       name: "FriendRide",
-      desc: "Verified two-wheeler ride sharing based on matching routes",
+      desc: "Full-stack two-wheeler lift-sharing app that matches riders and passengers by route, with map search, Stripe test payments and trip tracking",
       long:
-        "FriendRide is a verified-community commuting platform for two-wheeler riders. Instead of booking a ride, you connect with verified people already travelling along the same route, so everyday commutes become simpler, safer and more connected — with no detours and no surge pricing. The landing page leads with the promise 'Your Route. Your Ride. Shared Safely.' and a live route-map preview that shows an 88% route match with just a 3-minute detour, a pickup point and the number of active corridors.",
+        "FriendRide is a full-stack lift-sharing platform for two-wheeler commuters. Riders publish their commute on an interactive map, and lift takers search with a pickup, destination, date and time window. The FastAPI server then finds the riders whose route fits: the pickup and drop must lie along the rider's route in the right direction, a pillion seat must be free, and the time window and optional same-gender preference must match. Each match gets a route-overlap percentage and a fixed fuel-split fare (₹5 per km, minimum ₹60), so there is no surge pricing. Riders review incoming requests and accept them, the lift taker pays through Stripe Checkout in test mode (card and UPI), and both sides get in-app notifications and a trips page. Accounts use JWT login, a profile with photo and an 18+ date of birth check, and a government ID upload that is kept in a private folder.",
       highlights: [
-        "Verified members: Aadhaar, work email and selfie checks (Govt ID + Corp Email) so only verified commuters join",
-        "Route-based matching: instant corridor overlap calculation with minimal detours",
-        "Safety first: live ride monitoring, emergency SOS and dual helmet checks",
-        "Interactive hero map card with route match score, pickup point and active corridors",
+        "Route-matching engine in Python: radius check, place-name matching and along-the-route geometry (haversine), with direction-of-travel, seat and time-window checks",
+        "When nobody fits, the API explains why in plain language (for example 'your pickup is 2.3 km from this rider's route') instead of an empty list",
+        "Interactive route maps with Leaflet and OpenStreetMap: place search (Nominatim) and road routing (OSRM)",
+        "Two roles: riders publish commutes and accept requests; lift takers search, send requests and pay, with same-gender, two-wheeler-only, zero-detour and flexible-pickup filters",
+        "Stripe Checkout in test mode (card + UPI) confirmed on the server and by webhook, with an automatic refund when a paid trip is cancelled",
+        "Secure accounts: JWT auth, bcrypt password hashing, photo and ID uploads checked by file signature, ID documents stored outside the public uploads folder",
+        "Trips page (upcoming / past), notification bell and payment-received alerts for riders",
       ],
-      tags: ["Ride sharing", "Route matching", "Identity verification", "Safety"],
+      skills: [
+        "React 19",
+        "React Router 7",
+        "Material UI",
+        "JavaScript (ES6+)",
+        "Leaflet / OpenStreetMap",
+        "Python",
+        "FastAPI",
+        "MongoDB (Motor)",
+        "JWT authentication",
+        "Stripe payments",
+        "REST API",
+      ],
       image: "/FriendRide-home.png",
     },
     {
@@ -483,10 +511,19 @@ function ProjectModal({ project, index, color, onClose }) {
           </ul>
         )}
 
-        {project.tags && (
-          <div className="chips">
-            {project.tags.map((t) => <span className="scribble" key={t}>{t}</span>)}
+        {project.skills ? (
+          <div className="modal-skills">
+            <div className="skills-label">Skills used</div>
+            <div className="chips">
+              {project.skills.map((s) => <span className="scribble" key={s}>{s}</span>)}
+            </div>
           </div>
+        ) : (
+          project.tags && (
+            <div className="chips">
+              {project.tags.map((t) => <span className="scribble" key={t}>{t}</span>)}
+            </div>
+          )
         )}
 
         {project.link && (
@@ -1009,6 +1046,12 @@ const CSS = `
   }
   .modal-desc { margin-bottom: 16px; }
   .modal-list { margin-bottom: 20px; font-size: 22px; }
+
+  .modal-skills { margin-top: 6px; }
+  .skills-label {
+    font-family: var(--font-marker); font-size: 15px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--red); margin-bottom: 10px;
+  }
 
   /* screenshot carousel */
   .carousel { margin: 18px 0 20px; }
