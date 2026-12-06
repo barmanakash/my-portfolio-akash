@@ -49,11 +49,68 @@ const DATA = {
     },
   ],
   projects: [
-    { name: "Zoom Notary", desc: "Remote online notarization platform" },
-    { name: "Funds Man", desc: "Investment & funds management dashboard" },
-    { name: "Etho Suit", desc: "Enterprise business suite application" },
-    { name: "Tour Guide", desc: "Interactive travel guidance platform" },
-    { name: "Service Internal", desc: "Internal service management tool" },
+    {
+      name: "makeColors",
+      desc: "Digital agency site for full-stack web apps with AI integration",
+      long:
+        "makeColors is my digital agency website: a dark-themed, conversion-focused landing page that presents what I build — full-stack web applications with AI agents, chatbots and RAG pipelines wired directly into the product, so the intelligence is part of the system and not a feature bolted on afterwards. The hero pairs a bold serif headline with an animated product mockup (browser UI, code editor, live AI support-agent chat and a colour palette), followed by a scrolling tech-stack marquee and clear 'Start a project' calls to action.",
+      highlights: [
+        "Hero with animated product mockup: browser UI, code editor and AI support-agent chat",
+        "Scrolling tech marquee: AI Agents, Chatbots, CI/CD, REST APIs, React, Next.js, TypeScript, Node.js, Express, MongoDB",
+        "Sticky navigation with Services, How it works, About and Contact, plus a 'Start a project' CTA",
+        "Light / dark theme toggle",
+      ],
+      tags: ["Agency website", "Full-stack", "AI integration", "Dark / Light theme"],
+      image: "/makecolors-home.png",
+    },
+    {
+      name: "FriendRide",
+      desc: "Verified two-wheeler ride sharing based on matching routes",
+      long:
+        "FriendRide is a verified-community commuting platform for two-wheeler riders. Instead of booking a ride, you connect with verified people already travelling along the same route, so everyday commutes become simpler, safer and more connected — with no detours and no surge pricing. The landing page leads with the promise 'Your Route. Your Ride. Shared Safely.' and a live route-map preview that shows an 88% route match with just a 3-minute detour, a pickup point and the number of active corridors.",
+      highlights: [
+        "Verified members: Aadhaar, work email and selfie checks (Govt ID + Corp Email) so only verified commuters join",
+        "Route-based matching: instant corridor overlap calculation with minimal detours",
+        "Safety first: live ride monitoring, emergency SOS and dual helmet checks",
+        "Interactive hero map card with route match score, pickup point and active corridors",
+      ],
+      tags: ["Ride sharing", "Route matching", "Identity verification", "Safety"],
+      image: "/FriendRide-home.png",
+    },
+    {
+      name: "Khana",
+      desc: "Restaurant website with online menu, ordering and table booking",
+      long:
+        "Khana is a restaurant website with a fresh green theme and a food-sketch patterned background. Visitors can browse the menu by category (Starters, Dishes, Desserts and Drinks), see each speciality as a card with a round dish photo and price, save favourites with a heart icon and tap Order Now. A 'More Recipes' link leads to the full menu, and the sticky navigation (Home, About, Menu, Event, Visit us) always keeps a 'Book a table' button within reach.",
+      highlights: [
+        "Menu section 'Try Our Specialities' with category tabs: Starters, Dishes, Desserts, Drinks",
+        "Dish cards with circular photos, prices, favourite (heart) button and an Order Now button",
+        "'More Recipes' link to explore the full menu",
+        "Sticky navigation with a 'Book a table' call to action",
+      ],
+      tags: ["Restaurant website", "Online menu", "Table booking", "Responsive UI"],
+      image: "/Khana-resto-middile.png",
+    },
+    {
+      name: "Meeting Scheduler",
+      desc: "SaaS dashboard to schedule meetings, track attendance and manage availability",
+      long:
+        "Meeting Scheduler is a SaaS web app for planning and managing online meetings such as interviews and training sessions. After signing in, the dashboard gives a quick overview of total, upcoming, completed and cancelled meetings along with the overall attendance rate. Meetings can be created, searched, filtered by status, joined with one click or cancelled. A reports section turns meeting data into attendance and meeting-type charts that can be filtered by date and exported, and an availability section lets each user set working hours, working days, holidays and blocked time slots.",
+      highlights: [
+        "Dashboard with total / upcoming / completed / cancelled counts, attendance rate and today's meetings",
+        "Meetings list with search, status filters (Scheduled, Completed, Cancelled, Rescheduled), Join Meet and Cancel actions",
+        "Reports & Analytics: date-range filter, attendance pie chart, meetings-by-type bar chart, Excel and PDF export",
+        "Availability settings: working hours, working days, holidays / days off and blocked time slots",
+        "Sidebar navigation with user profile and role badge",
+      ],
+      tags: ["SaaS", "Scheduling", "Analytics", "Dashboard"],
+      images: [
+        { src: "/saas1.png", caption: "Dashboard — meeting stats and attendance rate" },
+        { src: "/saas2.png", caption: "Meetings — search, filters and quick actions" },
+        { src: "/saas3.png", caption: "Reports & Analytics — charts with Excel / PDF export" },
+        { src: "/saas4.png", caption: "Availability — working hours, holidays and blocked slots" },
+      ],
+    },
   ],
   skillGroups: [
     { label: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
@@ -78,7 +135,7 @@ const DATA = {
 
 const STATS = [
   { value: "2+", label: "Years Experience" },
-  { value: "5", label: "Products Shipped" },
+  { value: "4", label: "Products Shipped" },
   { value: "10+", label: "Skills Mastered" },
   { value: "3", label: "Companies" },
 ];
@@ -114,7 +171,7 @@ function Write({ text, as: Tag = "h2", className = "" }) {
 }
 
 // One sticky note: pinned at the top, swings down once when it scrolls into view
-function Note({ color = "yellow", rot = 0, width = 460, tape = false, badge, children }) {
+function Note({ color = "yellow", rot = 0, width = 460, tape = false, badge, onClick, children }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
 
@@ -136,7 +193,20 @@ function Note({ color = "yellow", rot = 0, width = 460, tape = false, badge, chi
 
   return (
     <div
-      className={`note note-${color} ${shown ? "in" : ""}`}
+      className={`note note-${color} ${shown ? "in" : ""} ${onClick ? "note-click" : ""}`}
+      {...(onClick
+        ? {
+            onClick,
+            role: "button",
+            tabIndex: 0,
+            onKeyDown: (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            },
+          }
+        : {})}
       ref={ref}
       style={{ "--rot": `${rot}deg`, "--w": `${width}px` }}
     >
@@ -316,8 +386,122 @@ function ContactNote() {
 }
 
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
+// Screenshot slider used inside the project popup
+function Carousel({ images, name }) {
+  const [i, setI] = useState(0);
+  const n = images.length;
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "ArrowLeft") setI((v) => (v - 1 + n) % n);
+      if (e.key === "ArrowRight") setI((v) => (v + 1) % n);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [n]);
+
+  const base = process.env.PUBLIC_URL || "";
+  return (
+    <div className="carousel">
+      <div className="car-frame">
+        <div className="car-track" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {images.map((im, k) => (
+            <img
+              key={im.src}
+              className="car-img"
+              src={`${base}${im.src}`}
+              alt={`${name} — ${im.caption || `screenshot ${k + 1}`}`}
+            />
+          ))}
+        </div>
+        {n > 1 && (
+          <>
+            <button className="car-btn car-prev" onClick={() => setI((i - 1 + n) % n)} aria-label="Previous screenshot">‹</button>
+            <button className="car-btn car-next" onClick={() => setI((i + 1) % n)} aria-label="Next screenshot">›</button>
+          </>
+        )}
+      </div>
+      <div className="car-caption">{images[i].caption}</div>
+      {n > 1 && (
+        <div className="car-dots">
+          {images.map((im, k) => (
+            <button
+              key={im.src}
+              className={`car-dot ${k === i ? "on" : ""}`}
+              onClick={() => setI(k)}
+              aria-label={`Show screenshot ${k + 1} of ${n}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Popup with the full project description + screenshot
+function ProjectModal({ project, index, color, onClose }) {
+  useEffect(() => {
+    if (!project) return;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [project, onClose]);
+
+  if (!project) return null;
+  const src = project.image ? `${process.env.PUBLIC_URL || ""}${project.image}` : null;
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div
+        className={`modal-card note-${color}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.name}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button className="modal-close" onClick={onClose} aria-label="Close project details">✕</button>
+        <div className="proj-num">#0{index + 1}</div>
+        <h3 className="note-title modal-title">{project.name}</h3>
+        <span className="squig" />
+
+        {project.images ? (
+          <Carousel images={project.images} name={project.name} />
+        ) : (
+          src && <img className="modal-img" src={src} alt={`${project.name} screenshot`} />
+        )}
+
+        <p className="modal-desc">{project.long || project.desc}</p>
+
+        {project.highlights && (
+          <ul className="bullets modal-list">
+            {project.highlights.map((h) => <li key={h}>{h}</li>)}
+          </ul>
+        )}
+
+        {project.tags && (
+          <div className="chips">
+            {project.tags.map((t) => <span className="scribble" key={t}>{t}</span>)}
+          </div>
+        )}
+
+        {project.link && (
+          <div className="cta">
+            <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">Visit site →</a>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function Portfolio() {
   const [theme, setTheme] = useState("dark");
+  const [selected, setSelected] = useState(null); // index of the project shown in the popup
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
   const isLight = theme === "light";
 
@@ -344,8 +528,8 @@ export default function Portfolio() {
   const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   const expColors = ["green", "blue", "orange"];
   const expRot = [1.3, -1.2, 1];
-  const projColors = ["pink", "blue", "green", "orange", "lilac"];
-  const projRot = [-1.6, 1.4, 1.2, -1.3, -0.8];
+  const projColors = ["pink", "blue", "green", "orange", "lilac", "yellow", "blue", "pink", "green", "orange"];
+  const projRot = [-1.6, 1.4, 1.2, -1.3, -0.8, 1.1, -1.0, 0.9, 1.2, -1.1];
 
   return (
     <>
@@ -447,16 +631,24 @@ export default function Portfolio() {
           ))}
 
           {/* 6 — PROJECTS (small notes, two per row) */}
-          {[0, 2, 4].map((start) => {
+          {Array.from({ length: Math.ceil(DATA.projects.length / 2) }, (_, n) => n * 2).map((start) => {
             const items = DATA.projects.slice(start, start + 2);
             const notes = items.map((proj, k) => {
               const i = start + k;
               return (
-                <Note key={proj.name} color={projColors[i]} rot={projRot[i]} width={340}>
+                <Note key={proj.name} color={projColors[i]} rot={projRot[i]} width={340} onClick={() => setSelected(i)}>
                   <div className="proj-num">#0{i + 1}</div>
                   <Write text={proj.name} />
                   <p className="hand-text line" style={{ "--j": 1 }}>{proj.desc}</p>
-                  <div className="doodle-arrow line" style={{ "--j": 2 }}>→</div>
+                  {(proj.images || proj.image) && (
+                    <img
+                      className="proj-thumb line"
+                      style={{ "--j": 2 }}
+                      src={`${process.env.PUBLIC_URL || ""}${proj.images ? proj.images[0].src : proj.image}`}
+                      alt={`${proj.name} preview`}
+                    />
+                  )}
+                  <div className="proj-more line" style={{ "--j": 3 }}>see details <span>→</span></div>
                 </Note>
               );
             });
@@ -487,6 +679,13 @@ export default function Portfolio() {
             <ContactNote />
           </Row>
         </Board>
+
+        <ProjectModal
+          project={selected !== null ? DATA.projects[selected] : null}
+          index={selected}
+          color={selected !== null ? projColors[selected] : "yellow"}
+          onClose={() => setSelected(null)}
+        />
 
         <p className="footer-note">Designed &amp; built by Akash Barman · {new Date().getFullYear()}</p>
       </div>
@@ -762,6 +961,85 @@ const CSS = `
   .mail-link { font-size: clamp(1.4rem, 3.6vw, 2.2rem); font-weight: 700; word-break: break-all; margin: 4px 0 8px; width: fit-content; }
   .mail-link:hover { color: var(--blue-pen); }
 
+  /* clickable project notes */
+  .note-click { cursor: pointer; }
+  .note-click:focus-visible { outline: 3px dashed var(--red); outline-offset: 6px; }
+  .proj-thumb {
+    width: 100%; height: 150px; object-fit: cover; object-position: top;
+    border: 2px solid var(--ink); border-radius: 4px; margin: 4px 0 12px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
+  }
+  .proj-more {
+    font-family: var(--font-marker); font-size: 15px; letter-spacing: 0.04em;
+    color: var(--red); width: fit-content;
+  }
+  .proj-more span { display: inline-block; font-size: 22px; transition: transform 0.3s var(--ease); }
+  .paper:hover .proj-more span { transform: translateX(10px); }
+
+  /* project popup */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: rgba(8,10,14,0.72);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    animation: fade-in 0.25s ease;
+  }
+  @keyframes fade-in { from { opacity: 0; } }
+  .modal-card {
+    position: relative; width: min(760px, 100%); max-height: 90vh; overflow-y: auto;
+    padding: 40px 36px 34px; background: var(--paper); color: var(--ink);
+    font-size: 24px; line-height: 1.35; border-radius: 4px;
+    box-shadow: 0 30px 60px -10px rgba(0,0,0,0.6);
+    animation: pop-in 0.45s var(--ease);
+  }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(24px) rotate(-1.5deg) scale(0.96); } }
+  .modal-close {
+    position: absolute; top: 14px; right: 16px; width: 40px; height: 40px;
+    border: 2.5px solid var(--red); border-radius: 50%; color: var(--red);
+    font-family: var(--font-marker); font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s var(--ease);
+  }
+  .modal-close:hover { transform: rotate(90deg) scale(1.08); }
+  .modal-title { font-size: 40px; margin-bottom: 14px; }
+  .modal-img {
+    display: block; width: 100%; height: auto; margin: 18px 0 20px;
+    border: 3px solid var(--ink); border-radius: 4px;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+  }
+  .modal-desc { margin-bottom: 16px; }
+  .modal-list { margin-bottom: 20px; font-size: 22px; }
+
+  /* screenshot carousel */
+  .carousel { margin: 18px 0 20px; }
+  .car-frame {
+    position: relative; overflow: hidden; aspect-ratio: 2.2 / 1;
+    border: 3px solid var(--ink); border-radius: 4px; background: #fff;
+    box-shadow: 5px 5px 0 rgba(0,0,0,0.2);
+  }
+  .car-track { display: flex; height: 100%; transition: transform 0.5s var(--ease); }
+  .car-img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .car-btn {
+    position: absolute; top: 50%; width: 42px; height: 42px; margin-top: -21px;
+    border: 2.5px solid var(--ink); border-radius: 50%;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--font-marker); font-size: 26px; line-height: 1;
+    display: flex; align-items: center; justify-content: center; padding-bottom: 4px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.25);
+    transition: transform 0.2s var(--ease), background-color 0.2s;
+  }
+  .car-btn:hover { background: #fff; transform: scale(1.1); }
+  .car-prev { left: 12px; }
+  .car-next { right: 12px; }
+  .car-caption { margin-top: 12px; text-align: center; font-size: 22px; color: #4a4658; }
+  .car-dots { display: flex; justify-content: center; gap: 10px; margin-top: 8px; }
+  .car-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid var(--red); background: transparent;
+    transition: transform 0.2s var(--ease), background-color 0.2s;
+  }
+  .car-dot.on { background: var(--red); transform: scale(1.25); }
+
   /* buttons */
   .cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
   .btn {
@@ -794,6 +1072,11 @@ const CSS = `
     .note-title { font-size: 30px; }
     .stamp { width: 60px; height: 60px; font-size: 20px; top: 20px; right: 18px; }
     .row-hero { padding-top: 80px; }
+    .modal-backdrop { padding: 12px; }
+    .modal-card { padding: 34px 20px 26px; font-size: 22px; }
+    .modal-title { font-size: 32px; padding-right: 40px; }
+    .car-btn { width: 34px; height: 34px; margin-top: -17px; font-size: 22px; }
+    .car-caption { font-size: 19px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
